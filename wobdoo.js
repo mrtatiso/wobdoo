@@ -309,7 +309,7 @@
       if (v.help) return console.log(help);
       if (positionals.length > 1 || positionals.length && v.bits !== undefined) fail("only one: quantity/difficulty or --bits");
       if (v.alias && Object.keys(v).some(key => !["alias", "count", "tecy", "mix", "accents"].includes(key)) || v.alias && positionals.length) fail("--alias only goes with --count and the dictionary");
-      const options = { separator: v.separator, capital: v.capital, digits: v.digits === undefined ? undefined : Number(v.digits) };
+      const options = { separator: v.separator, capital: v.capital, digits: v.digits === undefined ? undefined : v.digits.trim() ? Number(v.digits) : NaN };
       const { generate, bits, years, recipe, alias } = choose(v);
       let asked = positionals[0] ?? STANDARD;
       if (v.bits !== undefined) {

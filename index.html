@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- For GitHub Pages: wobdoo.html, but it loads the wobdoo.tecy next to it. It connects only to its own site, and only these scripts and this style run. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xqslrjvwc04fs5VPJwSRpHgx1XNcqty8r3Rstmn577k=' 'sha256-dE07IIiVPGTi3ZLsr6gqR2U9U6u7N/ymm+SQZre6GpA='; connect-src 'self'; style-src 'sha256-vUVx6SF54VPBwHIRAWZJHdbcqtFZdrnskupTO8XVxpA='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BxDk+NxU4f+5WzfvzLmJQ2ClnHtfoPyxfBhQ7oWYhbk=' 'sha256-dE07IIiVPGTi3ZLsr6gqR2U9U6u7N/ymm+SQZre6GpA='; connect-src 'self'; style-src 'sha256-vUVx6SF54VPBwHIRAWZJHdbcqtFZdrnskupTO8XVxpA='; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wobdoo passphrases</title>
 <meta name="description" content="Makes strong passphrases of 10 short syllables, with the .tecy dictionary you choose. Works offline.">
@@ -378,7 +378,7 @@ button:active{transform:translateY(1px)}
       if (v.help) return console.log(help);
       if (positionals.length > 1 || positionals.length && v.bits !== undefined) fail("only one: quantity/difficulty or --bits");
       if (v.alias && Object.keys(v).some(key => !["alias", "count", "tecy", "mix", "accents"].includes(key)) || v.alias && positionals.length) fail("--alias only goes with --count and the dictionary");
-      const options = { separator: v.separator, capital: v.capital, digits: v.digits === undefined ? undefined : Number(v.digits) };
+      const options = { separator: v.separator, capital: v.capital, digits: v.digits === undefined ? undefined : v.digits.trim() ? Number(v.digits) : NaN };
       const { generate, bits, years, recipe, alias } = choose(v);
       let asked = positionals[0] ?? STANDARD;
       if (v.bits !== undefined) {

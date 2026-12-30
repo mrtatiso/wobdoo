@@ -1,4 +1,4 @@
-<img width="1200" height="400" alt="wobdoo" src="https://github.com/user-attachments/assets/91ba25dc-fde5-4d14-a145-9e2ef9952e0c" />
+<img width="1200" height="400" alt="wobdoo" src="https://github.com/user-attachments/assets/7be0b66a-df9c-4504-b626-49267f5dc510" />
 
 # Wobdoo
 
@@ -12,6 +12,8 @@ revhor-ruyenmex-yalrem-chivinmod
 ```
 
 Ten syllables, always 30 letters or fewer. Every recipe gives at least 80 bits, and `bits()` never promises more than there is: [SECURITY.md](SECURITY.md) explains why, and the audit checks it.
+
+Difficulty goes from 1 to 5. The low ones are the easiest to say. Higher ones give more bits with the same ten syllables, but they use more of the dictionary, and at 5, which uses all of it, some words are hard to pronounce.
 
 ## Use it
 
@@ -97,11 +99,11 @@ MIT, see [LICENSE](LICENSE). You can use it for anything, as long as copies keep
 sha256sum wobdoo.js wobdoo.tecy wobdoo.html index.html
 ```
 
-v1.0.0:
+v1.0.1:
 
 ```
-bf125b972a5b93d1bbbe24ae408ccbf52631713b7f57b464ee6207a2b8bed944  wobdoo.js
+b425dcea75ee790ff445d215c427f26fda5a85ba288245e4cffa95d24be20293  wobdoo.js
 204265e682fe006f25969344f02a53ea77ead809b40ecb234929de4fbc4d3ca7  wobdoo.tecy
-dccb09201945b2de9aee6fbcfc1e44057a56f469b09fee312386e8e76144460f  wobdoo.html
-843543fbc2f06e65c9cad29ce05e67a6562ee0f2cecc25107c1618ced0d96a6f  index.html
+1b759edfc4147a70bba539838e7b6c3cdffce1399afc8ad34dfdcdc9a6088e3c  wobdoo.html
+4ac774ed4cb91d98e2f742f7754a1d9f9497e3ce23c67c6aa4c791abe1f78deb  index.html
 ```
