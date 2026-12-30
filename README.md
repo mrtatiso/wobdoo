@@ -1,4 +1,4 @@
-<img width="1200" height="400" alt="wobdoo" src="https://github.com/user-attachments/assets/7be0b66a-df9c-4504-b626-49267f5dc510" />
+<img width="1200" height="400" alt="wobdoo" src="https://github.com/user-attachments/assets/91ba25dc-fde5-4d14-a145-9e2ef9952e0c" />
 
 # Wobdoo
 
