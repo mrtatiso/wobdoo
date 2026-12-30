@@ -324,6 +324,19 @@ test("terminal: a .tecy nearby is used and named; several, only the first unless
   assert.match(small.stderr, /a\.tecy: .*too small/);
 });
 
+test("terminal: an option left empty is an error, not a 0", () => {
+  const { spawnSync } = require("node:child_process");
+  const run = (...args) => spawnSync(process.execPath, [require.resolve("../wobdoo.js"), ...args], { cwd: ROOT, encoding: "utf8" });
+  for (const name of ["digits", "count"]) for (const empty of ["", " "]) {
+    const wrong = run("--" + name, empty);
+    assert.equal(wrong.status, 1);
+    assert.equal(wrong.stdout, "");
+    assert.match(wrong.stderr, new RegExp(`${name} must be a whole number`));
+  }
+  assert.match(run("--digits", "0").stdout, /^[a-z]+(-[a-z]+)+\n$/);
+  assert.match(run("--digits", "2").stdout, /^([a-z]+-)+[2-9]{2}\n$/);
+});
+
 const page = path.join(ROOT, "wobdoo.html");
 test("the page: the same library, no syllables, and a policy that runs only what is in it and connects to nothing", () => {
   const html = readFileSync(page, "utf8"), policy = /Content-Security-Policy" content="([^"]+)"/.exec(html)[1];
